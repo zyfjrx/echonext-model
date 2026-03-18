@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 import torch
-from pytorch_lightning.callbacks import EarlyStopping
+from pytorch_lightning.callbacks import EarlyStopping, ModelCheckpoint
 
 from cradlenet.lightning.callbacks.loss_logger import LossLogger
 from cradlenet.lightning.callbacks.metrics.classification_metrics import ClassificationMetrics
@@ -94,6 +94,15 @@ if __name__ == "__main__":
 
     callbacks = [
         LossLogger(),
+        ModelCheckpoint(
+            dirpath=args.ckpt_dir,
+            filename="best-{epoch:02d}-{val_loss:.4f}",
+            monitor="val_loss",
+            mode="min",
+            save_top_k=2,
+            save_last=True,
+            auto_insert_metric_name=False,
+        ),
         EarlyStopping(
             monitor="val_loss", mode="min", patience=20, check_finite=True, verbose=True
         ),

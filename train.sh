@@ -14,10 +14,10 @@ PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}" python -m cradlenet.scripts.
   --binary \
   --num_classes 12 \
   --len_tabular_feature_vector 7 \
-  --filter_size 16 \
+  --filter_size 64 \
   --batch_size 16 \
   --lr 5e-5 \
-  --max_epochs 30 \
-  --ckpt_dir /home/zyf/IntroECG/echonext-model/ckpts \
+  --max_epochs 100 \
+  --ckpt_dir /home/zyf/IntroECG/echonext-model/ckpts-0318-bs16-fs64-lr5e-5 \
   --progba \
   --pos_weight
