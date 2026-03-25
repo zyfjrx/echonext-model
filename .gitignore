@@ -1,6 +1,6 @@
 echonext_labels
 mlruns
-models
+models/echonext_multilabel_minimodel
 results*
 train_demo_data
 *.log
