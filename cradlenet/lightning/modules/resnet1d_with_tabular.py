@@ -9,7 +9,7 @@ from typing import Optional
 import torch.nn as nn
 from typing import Dict
 
-from cradlenet.models.resnet1d_tabular import ResNet1dWithTabular
+from cradlenet.models.resnet1d_tabular_multiscale import ResNet1dWithTabular
 import argparse
 import inspect
 

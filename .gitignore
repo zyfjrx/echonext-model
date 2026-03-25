@@ -6,3 +6,4 @@ train_demo_data
 *.log
 0316.log
 ckpts*
+fusion-ckpts*
